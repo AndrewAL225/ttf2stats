@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTF2 Community Stats</title>
+    <link rel="icon" type="image/webp" href="img/titans/NorthstarIcon.webp">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/cheaters.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>(function(){var l="";try{l=localStorage.getItem("tf2stats_lang")||""}catch(e){}if(!l){var m=document.cookie.match(/(?:^|; )tf2stats_lang=([^;]*)/);if(m)l=decodeURIComponent(m[1])}document.documentElement.lang=l==="ru"?"ru":"en"})();</script>
+</head>
+<body data-title="title_home">
+<div class="scanlines"></div>
+<nav class="navbar">
+    <div class="nav-left">
+        <div class="nav-logo"><span class="logo-bracket">[</span>TTF2<span class="logo-accent">STATS</span><span class="logo-bracket">]</span></div>
+        <div class="lang-switcher">
+            <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        </div>
+    </div>
+    <div class="nav-links">
+        <a href="index.html" class="nav-link active" data-i18n="nav_home">ГЛАВНАЯ</a>
+        <a href="tactics.html" class="nav-link " data-i18n="nav_tactics">ТАКТИКИ</a>
+        <a href="titans.html" class="nav-link " data-i18n="nav_titans">ТИТАНЫ</a>
+        <a href="players.html" class="nav-link " data-i18n="nav_players">ИГРОКИ</a>
+        <a href="maps.html" class="nav-link " data-i18n="nav_maps">КАРТЫ</a>
+        <a href="online.html" class="nav-link" data-i18n="nav_online">ОНЛАЙН</a>
+    </div>
+    <div class="nav-burger" onclick="toggleMenu()">☰</div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="nav-link" data-i18n="nav_home">ГЛАВНАЯ</a>
+    <a href="tactics.html" class="nav-link" data-i18n="nav_tactics">ТАКТИКИ</a>
+    <a href="titans.html" class="nav-link" data-i18n="nav_titans">ТИТАНЫ</a>
+    <a href="players.html" class="nav-link" data-i18n="nav_players">ИГРОКИ</a>
+    <a href="maps.html" class="nav-link" data-i18n="nav_maps">КАРТЫ</a>
+    <a href="online.html" class="nav-link" data-i18n="nav_online">ОНЛАЙН</a>
+</div>
+<main>
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-flex">
+            <div class="hero-content">
+                <a href="online.html" class="online-pill" id="onlinePill" hidden>
+                    <span class="online-dot"></span><span class="online-count" id="onlineCount">0</span> <span data-i18n="online_now">пилотов в сети</span>
+                </a>
+                <div class="hero-label" data-i18n="hero_label">NORTHSTAR COMMUNITY PROJECT</div>
+                <h1 class="hero-title">TITANFALL 2<br><span class="hero-accent">COMMUNITY STATS</span></h1>
+                <p class="hero-desc" data-i18n="hero_desc">Добровольная статистика сообщества.</p>
+                <div class="hero-stats">
+                    <div class="hstat"><div class="hstat-value" id="totalMatches">—</div><div class="hstat-label" data-i18n="hero_matches">МАТЧЕЙ</div></div>
+                    <div class="hstat-divider"></div>
+                    <div class="hstat"><div class="hstat-value" id="totalPlayers">—</div><div class="hstat-label" data-i18n="hero_pilots">ПИЛОТОВ</div></div>
+                </div>
+                <a href="https://thunderstore.io/c/northstar/p/AndrewAL/TTF2CommunityStats/" class="btn-primary btn-download-big" target="_blank" rel="noopener noreferrer" data-i18n="hero_dl">СКАЧАТЬ МОД</a>
+                <a href="https://www.donationalerts.com/r/andrewal_225" class="btn-secondary donate-btn" target="_blank" rel="noopener noreferrer" data-i18n="nav_donate">ДОНАТ</a>
+                <div class="hero-actions-secondary">
+                    <button class="btn-secondary donate-btn" onclick="openContact()" data-i18n="nav_contact">СВЯЗАТЬСЯ</button>
+                </div>
+            </div>
+            <div class="hero-highlights" id="heroHighlights">
+                <div class="hl-card hl-player"><div class="hl-icon-txt">…</div><div class="hl-body"><div class="hl-label">···</div><div class="hl-value">···</div></div></div>
+                <div class="hl-card hl-map"><div class="hl-icon-txt">…</div><div class="hl-body"><div class="hl-label">···</div><div class="hl-value">···</div></div></div>
+                <div class="hl-card hl-mode"><div class="hl-icon-txt">…</div><div class="hl-body"><div class="hl-label">···</div><div class="hl-value">···</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="summary-section">
+        <div class="section-title" data-i18n="summary_title">КРАТКАЯ <span>СВОДКА</span></div>
+
+        <div class="hl-row" id="killerCards"></div>
+
+        <div class="podium-row podium-row-2" id="collectionPodiums">
+            <div class="loading-state" data-i18n="loading">ЗАГРУЗКА...</div>
+        </div>
+    </section>
+
+    <section class="recent-section">
+        <div class="section-title" data-i18n="recent_title">ПОСЛЕДНИЕ <span>МАТЧИ</span></div>
+        <div class="recent-list" id="recentList">
+            <div class="loading-state" data-i18n="loading">ЗАГРУЗКА...</div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-text" data-i18n="footer_copy">TTF2 Community Stats · Northstar Project · Не аффилировано с EA / Respawn</div>
+    <div class="footer-creator">MOD CREATOR: AndrewAL<br><a href="https://www.tiktok.com/@andrewal225" target="_blank" rel="noopener noreferrer" class="footer-link">TikTok: @andrewal225</a></div>
+</footer>
+
+<div id="contactModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeContact()">&times;</span>
+        <h2 class="modal-title" data-i18n="modal_contact_title">СВЯЗАТЬСЯ</h2>
+        <div class="contact-info">
+            <p data-i18n="modal_contact_desc">Если у вас есть вопросы или предложения по работе мода:</p>
+            <div class="contact-buttons">
+                <a class="contact-btn-link" href="https://t.me/AndrewAL225" target="_blank" rel="noopener">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    <span>@AndrewAL225</span>
+                </a>
+                <a class="contact-btn-link" href="mailto:andrewal225@gmail.com">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <span>andrewal225@gmail.com</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+<script src="js/news.js"></script><script src="js/snow.js"></script>
+<script src="js/anim_bbox.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

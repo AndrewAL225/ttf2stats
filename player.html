@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игрок · TTF2 Stats</title>
+    <link rel="icon" type="image/webp" href="img/titans/NorthstarIcon.webp">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/cheaters.css">
+    <link rel="stylesheet" href="css/player.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>(function(){var l="";try{l=localStorage.getItem("tf2stats_lang")||""}catch(e){}if(!l){var m=document.cookie.match(/(?:^|; )tf2stats_lang=([^;]*)/);if(m)l=decodeURIComponent(m[1])}document.documentElement.lang=l==="ru"?"ru":"en"})();</script>
+</head>
+<body data-title="title_players">
+<div class="scanlines"></div>
+<nav class="navbar">
+    <div class="nav-left">
+        <div class="nav-logo"><span class="logo-bracket">[</span>TTF2<span class="logo-accent">STATS</span><span class="logo-bracket">]</span></div>
+        <div class="lang-switcher">
+            <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        </div>
+    </div>
+    <div class="nav-links">
+        <a href="index.html" class="nav-link " data-i18n="nav_home">ГЛАВНАЯ</a>
+        <a href="tactics.html" class="nav-link " data-i18n="nav_tactics">ТАКТИКИ</a>
+        <a href="titans.html" class="nav-link " data-i18n="nav_titans">ТИТАНЫ</a>
+        <a href="players.html" class="nav-link active" data-i18n="nav_players">ИГРОКИ</a>
+        <a href="maps.html" class="nav-link " data-i18n="nav_maps">КАРТЫ</a>
+        <a href="online.html" class="nav-link" data-i18n="nav_online">ОНЛАЙН</a>
+    </div>
+    <div class="nav-burger" onclick="toggleMenu()">☰</div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="nav-link" data-i18n="nav_home">ГЛАВНАЯ</a>
+    <a href="tactics.html" class="nav-link" data-i18n="nav_tactics">ТАКТИКИ</a>
+    <a href="titans.html" class="nav-link" data-i18n="nav_titans">ТИТАНЫ</a>
+    <a href="players.html" class="nav-link" data-i18n="nav_players">ИГРОКИ</a>
+    <a href="maps.html" class="nav-link" data-i18n="nav_maps">КАРТЫ</a>
+    <a href="online.html" class="nav-link" data-i18n="nav_online">ОНЛАЙН</a>
+</div>
+<div class="page-header is-back"><a class="profile-back" id="profileBack" href="players.html" data-i18n="profile_prev">← Назад</a></div>
+<div class="page-body">
+    <div id="profileWrap"><div class="loading-state" data-i18n="loading">// ЗАГРУЗКА...</div></div>
+</div>
+<footer class="footer">
+    <div class="footer-text" data-i18n="footer_copy">TTF2 Community Stats · Northstar Project · Не аффилировано с EA / Respawn</div>
+    <div class="footer-creator">MOD CREATOR: AndrewAL<br><a href="https://www.tiktok.com/@andrewal225" target="_blank" rel="noopener noreferrer" class="footer-link">TikTok: @andrewal225</a></div>
+</footer>
+<script src="js/config.js"></script><script src="js/i18n.js"></script><script src="js/main.js"></script>
+<script src="js/db.js"></script>
+<script src="js/news.js"></script><script src="js/snow.js"></script><script src="js/report.js"></script><script src="js/player.js"></script>
+</body></html>
