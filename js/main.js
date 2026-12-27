@@ -72,7 +72,6 @@ async function apiFetch(path) {
         let res;
         try {
             res = await fetch(API_BASE + path, {
-                headers: { "ngrok-skip-browser-warning": "true" },
                 cache: "no-store",
                 signal: ctrl.signal
             });
@@ -108,7 +107,7 @@ async function apiFetch(path) {
 }
 
 async function apiFetchBlob(path) {
-    const res = await fetch(API_BASE + path, { headers: { "ngrok-skip-browser-warning": "true" } });
+    const res = await fetch(API_BASE + path);
     if (!res.ok) throw new Error("HTTP " + res.status);
     return await res.blob();
 }
@@ -314,7 +313,7 @@ async function apiPost(path, body) {
     try {
         const res = await fetch(API_BASE + path, {
             method: "POST",
-            headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body),
             signal: ctrl.signal,
         });

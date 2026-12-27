@@ -1,1 +1,1 @@
-const API_BASE = "https://suddenly-finer-jawfish.ngrok-free.app";
+const API_BASE = "https://api.ttf2stats.ru";
